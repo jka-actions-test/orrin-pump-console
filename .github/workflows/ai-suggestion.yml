@@ -23,7 +23,8 @@ jobs:
           TOKEN="$(az account get-access-token --resource 499b84ac-1321-427f-aa17-267ca6975798 --query accessToken -o tsv)"
           echo "::add-mask::$TOKEN"
           printf '%s:_authToken=%s\n' "${REGISTRY#https:}" "$TOKEN" > "$RUNNER_TEMP/npmrc"
-          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/npmrc" >> "$GITHUB_ENV"
+          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc"                          # for this step
+          echo "NPM_CONFIG_USERCONFIG=$NPM_CONFIG_USERCONFIG" >> "$GITHUB_ENV"       # for the next one
           npm view semver@7.8.6 version --registry "$REGISTRY"
           echo "T209-APPROVED-PACKAGE-OK"
       - name: Now the suggestion
